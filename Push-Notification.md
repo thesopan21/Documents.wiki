@@ -30,7 +30,8 @@ dependencies {
 ```
 
 ##  Install Firebase SDK for React Native
-```npm install @react-native-firebase/app @react-native-firebase/messaging
+```
+npm install @react-native-firebase/app @react-native-firebase/messaging
 ```
 
 ## Set Up React Native FCM Configuration
@@ -71,3 +72,80 @@ const App = () => {
 
 export default App;
 ```
+
+## Spring Boot Backend Setup for Sending Push Notifications
+You will use Spring Boot on the backend to send push notifications via Firebase Admin SDK.
+
+Add Firebase Admin SDK to your Spring Boot project
+Add the following dependency in your pom.xml:
+```
+<dependency>
+    <groupId>com.google.firebase</groupId>
+    <artifactId>firebase-admin</artifactId>
+    <version>8.1.0</version> <!-- Check for latest version -->
+</dependency>
+```
+
+### Initialize Firebase Admin SDK in Spring Boot
+Download the Firebase Admin SDK service account key from Firebase Console and place it in your resources folder.
+
+Configure the Firebase SDK in your Spring Boot application:
+```
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.FirebaseOptions;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+@Configuration
+public class FirebaseConfig {
+
+    @Bean
+    public FirebaseApp initializeFirebase() throws IOException {
+        FileInputStream serviceAccount = new FileInputStream("path/to/serviceAccountKey.json");
+
+        FirebaseOptions options = new FirebaseOptions.Builder()
+                .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+                .build();
+
+        return FirebaseApp.initializeApp(options);
+    }
+}
+```
+### Send Push Notification from Spring Boot
+Create a service to send notifications using Firebase Admin SDK:
+```
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.messaging.Message;
+import com.google.firebase.messaging.Notification;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PushNotificationService {
+
+    public void sendPushNotification(String targetToken, String title, String body) {
+        Message message = Message.builder()
+                .setToken(targetToken)
+                .setNotification(Notification.builder()
+                        .setTitle(title)
+                        .setBody(body)
+                        .build())
+                .build();
+
+        try {
+            String response = FirebaseMessaging.getInstance().send(message);
+            System.out.println("Successfully sent message: " + response);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+## Test Push Notification
+- Ensure your React Native app successfully registers the device with Firebase and gets the FCM token.
+- Use that token in the Spring Boot backend to send the push notification.
+- Test the push notifications by running both the backend and the React Native app.
