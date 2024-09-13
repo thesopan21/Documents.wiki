@@ -1,5 +1,8 @@
 # Push Notification Setup
 
+## Push notification architecture in React Native
+![Push-notification.png](./public/PushNotificationArchitectureReactNative.png)
+
 ## Setting Up Firebase Cloud Messaging (FCM)
 
 Firebase Cloud Messaging (FCM) is commonly used for push notifications. You will configure FCM in your React Native app.
@@ -149,3 +152,11 @@ public class PushNotificationService {
 - Ensure your React Native app successfully registers the device with Firebase and gets the FCM token.
 - Use that token in the Spring Boot backend to send the push notification.
 - Test the push notifications by running both the backend and the React Native app.
+
+
+## References
+1. [Notifee documentation](https://notifee.app/react-native/docs/integrations/fcm)
+2. [Firebase documentation](https://firebase.google.com/docs/cloud-messaging)
+3. [React Native Push Notifications npm](https://www.npmjs.com/package/react-native-push-notification)
+4. [Firebase Admin SDK documentation](https://firebase.google.com/docs/admin/setup?platform=ios)
+5. [Video Ref](https://www.youtube.com/watch?v=xcN5DB-LX3M)
