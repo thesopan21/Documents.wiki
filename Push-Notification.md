@@ -156,8 +156,10 @@ public class PushNotificationService {
 
 
 ## References
-1. [Notifee documentation](https://notifee.app/react-native/docs/integrations/fcm)
+1. [React Native Firebase](https://rnfirebase.io/)
 2. [Firebase documentation](https://firebase.google.com/docs/cloud-messaging)
 3. [React Native Push Notifications npm](https://www.npmjs.com/package/react-native-push-notification)
 4. [Firebase Admin SDK documentation](https://firebase.google.com/docs/admin/setup?platform=ios)
 5. [Video Ref](https://www.youtube.com/watch?v=xcN5DB-LX3M)
+6. [Notifee documentation](https://notifee.app/react-native/docs/integrations/fcm)
+
