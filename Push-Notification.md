@@ -162,4 +162,4 @@ public class PushNotificationService {
 4. [Firebase Admin SDK documentation](https://firebase.google.com/docs/admin/setup?platform=ios)
 5. [Video Ref](https://www.youtube.com/watch?v=xcN5DB-LX3M)
 6. [Notifee documentation](https://notifee.app/react-native/docs/integrations/fcm)
-
+7. [For release with a Signed APK](https://stackoverflow.com/questions/34175416/how-to-use-offline-bundle-on-android-for-react-native-project)
