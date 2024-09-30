@@ -33,3 +33,28 @@ A well-organized folder structure for a React Native project using TypeScript he
 └── README.md             # Project documentation
 
 ```
+
+## Key Folders and Files:
+/android & /ios: These folders contain platform-specific code and configuration. You may not need to touch these files frequently unless you are working on native modules or integrating platform-specific libraries.
+
+/src: This folder houses all your React Native code. Organizing by functionality (components, screens, services, etc.) will make your codebase cleaner and easier to maintain.
+
+/assets: This is where you store images, fonts, and other static resources. You can organize this further by creating subfolders (e.g., /images, /fonts).
+
+/components: Contains all reusable components that are shared across screens.
+
+/screens: Contains components that represent entire screens or views. Typically, these are containers that use components from the /components folder.
+
+/navigation: If you're using a navigation library like React Navigation, keep all your navigation-related code here, including stack, tab, or drawer navigators.
+
+/services: This folder is used for API calls, authentication services, or any other external service integration.
+
+/hooks: If you're creating custom React hooks, this is a good place to organize them.
+
+/redux (optional): If you're using Redux, store your actions, reducers, and store configuration here.
+
+/contexts: For apps using the React Context API, you can organize context providers here.
+
+/utils: For utility functions that are used throughout the app (e.g., date formatting, string manipulation, etc.).
+
+/constants: Store constants like colors, dimensions, or styles that need to be accessed globally.
